@@ -131,7 +131,8 @@ respond, cc-restore stops after 30 seconds and leaves the list as it was.
   this folder?" prompt until you answer it.
 - **Not restored:** tab order, splits and window layout, and the terminal's
   scrollback. The conversation itself is fully restored.
-- **Skipped automatically:** headless runs (`claude -p`), and sessions that never got
+- **Skipped automatically:** headless runs (`claude -p`), sessions started by another
+  app (Claude Desktop, IDE extensions, the Agent SDK), and sessions that never got
   a message (there is nothing to resume).
 
 ## Security

@@ -152,6 +152,10 @@ def cmd_hook():
             return
         if event != "SessionStart":
             return
+        # Desktop app, IDE and SDK sessions belong to their host app, not to a
+        # terminal tab; the variable is inherited from the claude process.
+        if os.environ.get("CLAUDE_CODE_ENTRYPOINT", "cli") != "cli":
+            return
         pid = claude_ancestor()
         if pid is None:
             return log("no claude process among the hook's ancestors")
